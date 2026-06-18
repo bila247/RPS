@@ -1,0 +1,23 @@
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+     margin-top: 40px;
+    gap: 30px;
+    font-family: cursive;
+    background-color: #1e1e2e;
+    color:white
+}
+
+button{
+    background-color: #32323c;
+    border: none;
+    padding: 20px;
+    border-radius: 50%;
+    
+}
+button a{
+    text-decoration: none;
+    color: white;
+}

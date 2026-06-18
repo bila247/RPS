@@ -1,0 +1,41 @@
+body{
+    margin-top: 40px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 90px;
+    background-color: #1e1e2e;
+    color: white;
+    font-family: cursive;
+}
+
+
+
+.choices {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+
+
+}
+
+.choices .userChoices , .choices .computerChoice{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+button{
+    background-color: transparent;
+    font-size: 40px;
+    cursor: pointer;
+    border: none;
+}
+
+.result{
+    font-size: 25px;
+}

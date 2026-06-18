@@ -1,33 +1,55 @@
 
-console.log("Hello and Welcome to the Rock/Paper/Scissors game")
+
+let userChoice = document.querySelector('.userChoices')
+let user_choice
+let computerChoice = document.querySelector('.computerHandChoice')
+let Result = document.querySelector('.result')
+let winnerDeclaration = document.querySelector('h1')
 
 let humanScore = 0
 let computerScore = 0
 
 
 function getComputerChoice() {
+    
+    computerChoice.textContent=''
+     
     let number_to_decide = Math.floor(Math.random() * 3)
-    if (number_to_decide === 0) return "rock"
-    else if (number_to_decide === 1) return "paper"
-    else return "scissors"
+    if (number_to_decide === 0) {
+        let handChoice = document.createElement('button')
+        handChoice.textContent = "✊"
+        computerChoice.appendChild(handChoice)
+        return "✊"
+    }
+    else if (number_to_decide === 1) {
+        let handChoice = document.createElement('button')
+        handChoice.textContent = "✋"
+        computerChoice.appendChild(handChoice)
+
+        return "✋"
+    }
+    else {
+        let handChoice = document.createElement('button')
+        handChoice.textContent = "✌️"
+        computerChoice.appendChild(handChoice)
+
+        return "✌️"
+    }
+    
 }
 
-function getHumanChoice() {
-    let user_choice = prompt("In order to play , choose one rock/paper/scissors").toLowerCase()
-    return user_choice;
-}
+
 
 function playRound(humanChoice, computerChoice) {
 
     if (humanChoice === computerChoice) { alert("it is a tie round") }
-    else if ((humanChoice === "rock" && computerChoice === "scissors") || (humanChoice === "paper" && computerChoice === "rock")||
-        (humanChoice === "scissors" && computerChoice === "paper")
+    else if ((humanChoice === "✊" && computerChoice === "✌️") || (humanChoice === "✋" && computerChoice === "✊") ||
+        (humanChoice === "✌️" && computerChoice === "✋")
     ) {
-        alert("+1 to you , good job")
         humanScore++
     }
     else {
-        alert("+1 to the computer")
+      
         computerScore++
     }
 }
@@ -36,22 +58,29 @@ function playRound(humanChoice, computerChoice) {
 
 
 function declareWinner(score_one, score_two) {
-    let winner = (score_one > score_two) ? alert("The winner of the game is ....You!! Congratulations!!") : (score_one < score_two) ? alert("The winner of the game is the computer ... Try hard next time") : alert("Alright it is a game tie , see you the next time ")
+    if (score_one === 5 || score_two === 5) {
+        if (score_one > score_two) winnerDeclaration.textContent = "The winner of the game is ....You!! Congratulations!!"
+
+        else if (score_one < score_two) winnerDeclaration.textContent = "The winner of the game is the computer ... Try hard next time"
+        else winnerDeclaration.textContent = "Alright it is a game tie , see you the next time "
+    }
 }
 
 
 
-function playGame() {
-    playRound(getHumanChoice(), getComputerChoice())
-    playRound(getHumanChoice(), getComputerChoice())
-    playRound(getHumanChoice(), getComputerChoice())
-    playRound(getHumanChoice(), getComputerChoice())
-    playRound(getHumanChoice(), getComputerChoice())
 
+function updateScore(score_one , score_two){
+    Result.textContent= ` ${score_one}:${score_two}`
 }
 
 
-playGame()
-declareWinner(humanScore, computerScore)
-console.log(`Your score is :${humanScore} , and the computer score is: ${computerScore}`)
+userChoice.addEventListener("click", function (e) {
+    user_choice = (e.target.textContent).toLowerCase()
+
+    playRound(user_choice, getComputerChoice())
+    updateScore(humanScore,computerScore)
+    declareWinner(humanScore, computerScore)
+})
+
+
 
